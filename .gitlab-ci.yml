@@ -1,0 +1,11 @@
+pages:
+  stage: deploy
+  image: ruby:3.2
+  script:
+    - gem install jekyll -v 4.3.3
+    - jekyll build -d public --baseurl ""
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
